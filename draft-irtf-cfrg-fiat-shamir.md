@@ -629,7 +629,7 @@ Negative testing helps check that invalid proofs are rejected. For example, tamp
 
 # Suites {#suites}
 
-The suites defined by this document, and the identifiers used by the test vectors, are:
+The suites defined by this document, and the identifiers used by the test vectors, are listed below. Other documents can define further suites as described in {{new-suites}}.
 
 | Identifier | XOF(M, L) | R | Alphabet |
 |---|---|---|---|
@@ -644,6 +644,14 @@ In the SHA-3 family, two XOFs, SHAKE128 and SHAKE256, are defined over the Kecca
 ## TurboSHAKE128 {#suite-turboshake128}
 
 TurboSHAKE128 {{!RFC9861}} is an XOF built on Keccak-p\[1600, 12\], the Keccak-f\[1600\] permutation reduced to its last 12 rounds. Its state is a 200-byte (1600-bit) string, with a capacity of 32 bytes (256 bits). The corresponding collision and second-preimage-resistance are min(n/2,128) and min(n,128) bits for an n-bit output string, respectively. This instantiation targets 128-bit security. The domain-separation byte is fixed to its default value `D = 0x1F`.
+
+## Defining New Suites {#new-suites}
+
+A document that defines a new duplex sponge suite MUST:
+
+1. give it an identifier, a US-ASCII string that differs from the identifier of every suite already defined;
+2. define `Init`, `Absorb`, and `Squeeze` for the suite as in {{hash-instantiations}}; and
+3. give test vectors in the format of {{tv-duplex-sponge}}.
 
 # IANA Considerations
 

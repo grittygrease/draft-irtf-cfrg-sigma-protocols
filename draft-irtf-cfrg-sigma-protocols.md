@@ -1042,7 +1042,7 @@ A ciphersuite for the non-interactive Sigma Protocol ({{non-interactive}}) is co
 - an elliptic curve group, over which the Sigma Protocol of {{sigma-protocol-group}} is run,
 - a duplex sponge {{fiat-shamir}}.
 
-The ciphersuites defined by this document, and the identifiers used by the test vectors, are:
+The ciphersuites defined by this document, and the identifiers used by the test vectors, are listed below. Other documents can define further ciphersuites as described in {{new-ciphersuites}}.
 
 | Identifier | Group | Ne | Ns | Duplex Sponge | Security |
 |---|---|---|---|---|---|
@@ -1088,9 +1088,18 @@ This ciphersuite uses the prime-order subgroup G1 of the BLS12-381 elliptic curv
 - `serialize(s)`: the big-endian fixed-length integer encoding `I2OSP` ({{bytes-and-integers}}) (`Ns = 32`).
 - `deserialize(buf)`: `OS2IP` ({{bytes-and-integers}}); it **MUST** fail unless the result is in `[0, order())`.
 
+## Defining New Ciphersuites {#new-ciphersuites}
+
+A document that defines a new ciphersuite MUST:
+
+1. give it an identifier, a US-ASCII string that differs from the identifier of every ciphersuite already defined; the identifier appears verbatim in the `tag` ({{sigma-proofs-tag}});
+2. define `order()`, `generator()`, and the serialization and deserialization of group elements and scalars, including validation, as in {{ciphersuites}}, and state `Ne` and `Ns`;
+3. use a duplex sponge suite defined as in {{fiat-shamir}}; and
+4. give test vectors in the format of {{test-vectors}}.
+
 # IANA Considerations
 
-This document has no IANA actions. The ciphersuite identifiers of {{ciphersuites}} are defined by this document and enter the protocol only as components of the `tag` ({{sigma-proofs-tag}}); no registry is established.
+This document has no IANA actions. The ciphersuite identifiers of {{tab-ni-ciphersuites}}, and those defined by other documents as described in {{new-ciphersuites}}, enter the protocol only as components of the `tag` ({{sigma-proofs-tag}}); no registry is established.
 
 # Acknowledgments
 {:numbered="false"}
